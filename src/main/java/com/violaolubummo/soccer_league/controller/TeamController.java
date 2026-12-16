@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class TeamController {
@@ -49,14 +50,20 @@ public class TeamController {
     }
 
     // User story 2 (add): put the chosen player on this team.
-    // addPlayer() enforces the 11-player rule. The player is saved because
-    // Player holds the link to its team in the database.
+    // User story 3: if the team is full, addPlayer() throws an IllegalStateException.
+    // Instead of crashing, catch it and send the message back to the team page.
     @PostMapping("/teams/{id}/players")
-    public String addPlayer(@PathVariable Long id, @RequestParam Long playerId) {
+    public String addPlayer(@PathVariable Long id, @RequestParam Long playerId,
+                            RedirectAttributes redirectAttributes) {
         Team team = teamRepository.findById(id).orElseThrow();
         Player player = playerRepository.findById(playerId).orElseThrow();
-        team.addPlayer(player);
-        playerRepository.save(player);
+        try {
+            team.addPlayer(player);
+            playerRepository.save(player);
+        } catch (IllegalStateException e) {
+            // A "flash" attribute survives the redirect, then disappears after one page view.
+            redirectAttributes.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/teams/" + id;
     }
 }

@@ -75,3 +75,11 @@ li {
     border-radius: 20px;
     padding: 16px 20px;
 }
+/* Error banner, like the blue quote banner on my slides */
+.error {
+    background: var(--blue);
+    color: #fff;
+    font-weight: 700;
+    border-radius: 999px;
+    padding: 14px 28px;
+}

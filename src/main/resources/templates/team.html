@@ -10,6 +10,9 @@
 <h1 th:text="${team.teamName}"></h1>
 <p>Coach: <strong th:text="${team.coachName}"></strong></p>
 
+<!-- User story 3: friendly message when the team is full -->
+<p class="error" th:if="${error}" th:text="${error}"></p>
+
 <!-- User story 2: add a player to this team -->
 <form th:action="@{/teams/{id}/players(id=${team.id})}" method="post">
     <label for="playerId">Add player</label>
