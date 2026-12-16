@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Teams</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css">
+</head>
+<body>
+<h1>Teams</h1>
+
+<!-- User story 1: create a team -->
+<form th:action="@{/teams}" method="post">
+    <label for="teamName">New team name</label>
+    <input id="teamName" name="teamName" required>
+    <button type="submit">Create team</button>
+</form>
+
+<!-- Every team, with how many players it has out of 11 -->
+<ul>
+    <li th:each="team : ${teams}">
+        <a th:href="@{/teams/{id}(id=${team.id})}" th:text="${team.teamName}"></a>
+        — <span th:text="${team.players.size()}"></span>/11 players
+    </li>
+</ul>
+</body>
+</html>
