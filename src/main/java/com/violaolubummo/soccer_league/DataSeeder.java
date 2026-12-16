@@ -43,9 +43,9 @@ public class DataSeeder implements CommandLineRunner {
                 "Sunderland", "Ipswich Town", "Manchester United", "Crystal Palace"
         };
 
-        // Save one Team per name, with me as the coach.
+        // Save one youth team per club, with me as the coach.
         for (String teamName : teamNames) {
-            teamRepository.save(new Team(teamName, "Coach Viola"));
+            teamRepository.save(new Team(teamName + " Juniors", "Coach Viola"));
         }
     }
 }
