@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${team.teamName}">Team</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<a th:href="@{/teams}">← All teams</a>
+
+<h1 th:text="${team.teamName}"></h1>
+<p>Coach: <strong th:text="${team.coachName}"></strong></p>
+
+<!-- User story 2: add a player to this team -->
+<form th:action="@{/teams/{id}/players(id=${team.id})}" method="post">
+    <label for="playerId">Add player</label>
+    <select id="playerId" name="playerId" required>
+        <option th:each="player : ${availablePlayers}"
+                th:value="${player.id}"
+                th:text="${player.firstName} + ' ' + ${player.lastName} + ' (' + ${player.heightInInches} + ' in)'"></option>
+    </select>
+    <button type="submit">Add to team</button>
+</form>
+
+<!-- The roster, with how full the team is -->
+<h2 th:text="'Roster (' + ${team.players.size()} + '/11)'"></h2>
+<ul>
+    <li th:each="player : ${team.players}"
+        th:text="${player.firstName} + ' ' + ${player.lastName} + ' — ' + ${player.heightInInches} + ' in'"></li>
+</ul>
+</body>
+</html>
