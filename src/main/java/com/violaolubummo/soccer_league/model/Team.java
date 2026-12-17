@@ -8,6 +8,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 
 // These imports bring in the Set interface and its HashSet implementation, used to hold the team's players without duplicates.
+import java.util.Collections;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -61,8 +62,9 @@ public class Team {
         return coachName;
     }
 
+    // Collections gives a read-only view of the players.
     public Set<Player> getPlayers() {
-        return players;
+        return Collections.unmodifiableSet(players);
     }
 
     // The only way to put a player on a team, so the 11-player rule can't be skipped.

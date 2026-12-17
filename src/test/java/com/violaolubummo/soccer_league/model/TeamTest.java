@@ -24,4 +24,13 @@ class TeamTest {
         // ...and the roster must still be 11.
         assertEquals(Team.MAX_PLAYERS, team.getPlayers().size());
     }
+
+    @Test
+    void getPlayersIsReadOnly() {
+        Team team = new Team("Test FC", "Coach Viola");
+
+        // Adding through getPlayers() must fail, so addPlayer() stays the only way in.
+        assertThrows(UnsupportedOperationException.class,
+                () -> team.getPlayers().add(new Player("Sneaky", "Player", 40, false)));
+    }
 }
